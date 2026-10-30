@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Espanso — TODOS os atalhos do CEO, em UM arquivo.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# POR QUE UM ARQUIVO SÓ (decisão do CEO, 29/10)
+#   Ele não tem muitos atalhos, e a versão de Android aceita um arquivo. Vários
+#   arquivos seriam engenharia para um problema que não existe. O dia que virar
+#   necessidade, cada seção vira um arquivo e o PREFIXO já está aqui — a divisão
+#   é mecânica. Até lá: um arquivo.
+#
+# COMO ACRESCENTAR UM ATALHO
+#   1. Escolha a seção (pessoal / trabalho / agentes) — não invente seção nova
+#      sem falar com o CEO.
+#   2. Use o prefixo da seção no gatilho. O prefixo não é enfeite: dois gatilhos
+#      iguais NÃO dão erro no Espanso — ele abre um menu de escolha (match
+#      disambiguation) em vez de expandir. O usuário digita `:x` e recebe uma
+#      pergunta. O prefixo é o que impede isso de acontecer.
+#   3. Aspas no gatilho sempre (`":p-email"`), inclusive quando começa com `:`.
+#
+# FORMATO MÍNIMO
+#     - trigger: ":secao-nome"
+#       replace: "o texto"
+#   Texto em várias linhas: blocos `|` (a linha em branco no fim é preservada).
+#   Com variável: `replace: "{{nome}}"` + `vars:` (ver o exemplo de `:a-hoje`).
+#
+# ANTES DE SALVAR
+#   · YAML quebra com TAB. Use espaço.
+#   · Rodou `espanso restart` e nada expandiu? `espanso log` mostra o erro de
+#     parse, com arquivo e linha. O Espanso NÃO valida na hora de salvar.
+#   · `espanso match list -t` lista os gatilhos carregados — se o seu não está
+#     na lista, o arquivo não foi lido.
+#
+# Detalhes (onde os arquivos moram em cada sistema, o que não funciona no
+# Android): skill `espanso`. Dono do histórico: README desta pasta.
+# ─────────────────────────────────────────────────────────────────────────────
+
+matches:
+
+  # ── pessoal ─────────────────────────────────────────────────────────── :p-
+  # Exemplo — apague quando tiver o de verdade.
+  - trigger: ":p-email"
+    replace: "eu@exemplo.com"
+
+  # ── trabalho ────────────────────────────────────────────────────────── :t-
+  # Exemplo — apague quando tiver o de verdade.
+  - trigger: ":t-sig"
+    replace: |
+      Abraço,
+
+  # ── agentes ─────────────────────────────────────────────────────────── :a-
+  # Exemplo de VARIÁVEL (não é texto fixo): o Espanso calcula na hora de
+  # expandir. `date` é extensão nativa, sem script — funciona igual em
+  # Linux, macOS e Windows.
+  - trigger: ":a-hoje"
+    replace: "{{hoje}}"
+    vars:
+      - name: hoje
+        type: date
+        params:
+          format: "%d/%m/%Y"

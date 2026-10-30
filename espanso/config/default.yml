@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/config.schema.json
+#
+# Preferências do Espanso — o que vale em TODA máquina.
+#
+# `config/` diz COMO expandir; `match/` diz O QUE expandir. Aqui só o "como".
+# Se um dia uma máquina precisar de valor diferente, o ajuste é do `chezmoi`
+# (arquivo por máquina), não deste arquivo: preferência que muda por máquina
+# não é preferência — é configuração de máquina.
+
+# Recarrega sozinho quando um arquivo muda no disco. É o padrão do Espanso, e
+# está explícito porque o fluxo inteiro depende dele: o Syncthing entrega o
+# `match/base.yml`, o Espanso percebe a mudança e aplica sem reiniciar nada.
+# `auto_restart: false` transformaria "editou" em "editou e não valeu".
+auto_restart: true
+
+# Sem notificação a cada expansão: o atalho é para digitar mais rápido, não
+# para o sistema comentar cada uso.
+show_notifications: false
+
+# A tecla de desligar/ligar o Espanso é um atalho global e colide com teclado
+# de app (foi pensada para quem usa muita coisa). Aqui: desligada.
+toggle_key: OFF
