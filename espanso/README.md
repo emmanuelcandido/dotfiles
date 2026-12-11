@@ -6,11 +6,16 @@ computador é uma **cópia** dela.
 ```
 espanso/
   config/default.yml   ← preferências (o que vale em toda máquina)
-  match/base.yml       ← TODOS os atalhos, um arquivo, com seções por assunto
+  match/base.yml       ← TODOS os atalhos, um arquivo, com comentário de assunto
 ```
 
-Nada de segundo arquivo de atalhos. Um atalho novo é **uma linha** na seção
-certa de `match/base.yml` — o porquê e o formato estão na skill `espanso`.
+Nada de segundo arquivo de atalhos. Um atalho novo é **uma linha** em
+`match/base.yml`, com gatilho no formato `.palavra` (ponto, não dois-pontos).
+O porquê da convenção está na skill `atalhos-de-texto-no-celular`; o formato
+YAML e a validação, na skill `espanso`.
+
+> Prefixo de seção (`:p-` / `:t-` / `:a-`) foi **revogado em 11/12/2026** — era
+> camada que o dono não usava. Comentário de assunto pode continuar; prefixo, não.
 
 ## ⚠️ Regra de dono único do histórico (não violar)
 
